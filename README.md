@@ -72,15 +72,6 @@ npm run dev
 
 Acesse **http://localhost:5173** no navegador.
 
-### Scripts disponíveis
-
-| Comando | Ação |
-|---------|------|
-| `npm run dev` | Inicia o servidor de desenvolvimento |
-| `npm run build` | Gera o build de produção em `/dist` |
-| `npm run preview` | Pré-visualiza o build de produção |
-| `npm run lint` | Roda o ESLint |
-
 ---
 
 ## 📁 Estrutura do Projeto
@@ -99,28 +90,4 @@ src/
 
 ---
 
-## 🌐 Internacionalização
-
-O site está disponível em três idiomas, selecionáveis pelo menu no Header:
-
-- 🇧🇷 **Português** (padrão)
-- 🇺🇸 **English**
-- 🇪🇸 **Español**
-
-Para adicionar ou editar traduções, edite os arquivos em `src/i18n/`.
-
----
-
-## 📞 Contato
-
-- **Instagram:** [@mateusdejesustattoo](https://www.instagram.com/mateusdejesustattoo)
-- **WhatsApp:** [+55 11 99475-2850](https://wa.me/5511994752850)
-- **Localização:** São Paulo, SP — Brasil
-
----
-
-<div align="center">
-
-Feito com ❤️ para a arte da tatuagem · **Mateus de Jesus Tattoo**
-
-</div>
+Domíinio atual via Vercel: https://mateusdejesustattoo.vercel.app/

@@ -8,7 +8,7 @@ import './Localizacao.css'
 // ─────────────────────────────────────────────────────────
 // INTERRUPTOR: mude para `true` quando o estúdio tiver
 // localização fixa e quiser exibir o mapa e endereço.
-const SHOW_LOCALIZACAO = true
+const SHOW_LOCALIZACAO = false
 // ─────────────────────────────────────────────────────────
 
 const Localizacao = () => {
