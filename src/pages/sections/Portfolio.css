@@ -1,0 +1,368 @@
+/* ==================== PORTFOLIO ==================== */
+.portfolio {
+  position: relative;
+  overflow: hidden;
+  padding-top: 40px;
+}
+
+.portfolio::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('/Banner/bannerDois.png') center / cover no-repeat;
+  opacity: 0.035;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.portfolio .container {
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Header da seção ── */
+.portfolio__titulo {
+  font-size: clamp(28px, 3vw, 42px);
+  font-weight: 700;
+  color: var(--color-white);
+  margin-bottom: 56px;
+  margin-top: 8px;
+}
+
+/* ── Grid wrapper com fade misterioso nas fotos finais ── */
+.portfolio__grid-wrapper {
+  position: relative;
+  max-height: 1370px;
+  overflow: hidden;
+}
+
+.portfolio__grid-wrapper::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 280px;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(10, 10, 10, 0.65) 50%,
+    var(--color-black-bg) 85%
+  );
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* ── CTA Instagram ── */
+.portfolio__cta {
+  display: flex;
+  justify-content: center;
+  margin-top: 32px;
+}
+
+.portfolio__cta-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-subtitle);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-gray);
+  text-decoration: none;
+  padding: 12px 28px;
+  border: 1px solid var(--color-black-border);
+  border-radius: var(--radius-sm);
+  transition: color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.portfolio__cta-link:hover {
+  color: var(--color-white);
+  border-color: var(--color-gray-dark);
+}
+
+/* ── Masonry Grid ── */
+.portfolio__grid {
+  columns: 3;
+  column-gap: 14px;
+}
+
+/* ── Item ── */
+.pf-item {
+  break-inside: avoid;
+  margin-bottom: 14px;
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.pf-item__inner {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  line-height: 0;
+}
+
+.pf-item__img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pf-item__inner:hover .pf-item__img {
+  transform: scale(1.04);
+}
+
+/* ── Overlay de hover ── */
+.pf-item__overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.48);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+}
+
+.pf-item__zoom {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-white);
+  backdrop-filter: blur(4px);
+}
+
+/* ==================== LIGHTBOX ==================== */
+.pf-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  background: rgba(0, 0, 0, 0.93);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  backdrop-filter: blur(6px);
+}
+
+.pf-lightbox__img {
+  max-width: min(90vw, 900px);
+  max-height: 88vh;
+  object-fit: contain;
+  border-radius: var(--radius-sm);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.8);
+}
+
+.pf-lightbox__close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 44px;
+  height: 44px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 50%;
+  color: var(--color-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background var(--transition-fast);
+  z-index: 10;
+}
+.pf-lightbox__close:hover { background: rgba(255,255,255,0.18); }
+
+.pf-lightbox__nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  color: var(--color-white);
+  font-size: 32px;
+  line-height: 1;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background var(--transition-fast);
+  z-index: 10;
+  padding-bottom: 3px;
+}
+.pf-lightbox__nav:hover { background: rgba(255,255,255,0.18); }
+.pf-lightbox__nav--prev { left: 20px; }
+.pf-lightbox__nav--next { right: 20px; }
+
+.pf-lightbox__counter {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-subtitle);
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  color: var(--color-gray);
+}
+
+/* ==================== RESPONSIVE ==================== */
+
+/* ── Timeline oculta no desktop, grid oculto no mobile ── */
+.tl-container { display: none; }
+
+@media (max-width: 1024px) {
+  .portfolio__grid { columns: 2; }
+  .portfolio__titulo { margin-bottom: 40px; }
+  .portfolio__grid-wrapper { max-height: 820px; }
+}
+
+@media (max-width: 768px) {
+  /* Troca: esconde masonry, mostra timeline */
+  .portfolio__grid-wrapper { display: none; }
+  .tl-container { display: block; }
+
+  .pf-lightbox__nav--prev { left: 8px; }
+  .pf-lightbox__nav--next { right: 8px; }
+}
+
+/* ==================== TIMELINE MOBILE ==================== */
+.tl-container {
+  position: relative;
+  padding: 8px 0 48px;
+}
+
+/* Trilho de fundo (cinza escuro) */
+.tl-track {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--color-black-border);
+  z-index: 0;
+}
+
+/* Linha que cresce com o scroll */
+.tl-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    to bottom,
+    var(--color-green-light),
+    var(--color-green),
+    var(--color-gray-dark)
+  );
+  transform-origin: top center;
+}
+
+/* Item da timeline */
+.tl-item {
+  display: grid;
+  grid-template-columns: 1fr 32px 1fr;
+  align-items: center;
+  margin-bottom: 24px;
+  position: relative;
+  cursor: pointer;
+}
+
+/* Dot na linha central */
+.tl-dot {
+  grid-column: 2;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--color-green-light);
+  box-shadow: 0 0 10px rgba(37, 211, 102, 0.7), 0 0 20px rgba(37, 211, 102, 0.3);
+  justify-self: center;
+  z-index: 2;
+  position: relative;
+}
+
+/* Imagem no lado esquerdo */
+.tl-item--left .tl-img-wrap { grid-column: 1; }
+.tl-item--left .tl-dot       { grid-column: 2; }
+
+/* Imagem no lado direito */
+.tl-item--right .tl-img-wrap { grid-column: 3; }
+.tl-item--right .tl-dot      { grid-column: 2; grid-row: 1; }
+
+/* Wrapper da imagem */
+.tl-img-wrap {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  line-height: 0;
+  grid-row: 1;
+}
+
+.tl-img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.tl-img-wrap:active .tl-img {
+  transform: scale(1.04);
+}
+
+/* Frase no lado oposto à imagem */
+.tl-phrase {
+  font-family: var(--font-title);
+  font-size: 13px;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--color-gray);
+  line-height: 1.5;
+  grid-row: 1;
+  align-self: center;
+}
+
+.tl-item--left  .tl-phrase { grid-column: 3; padding-left: 12px; text-align: center; }
+.tl-item--right .tl-phrase { grid-column: 1; padding-right: 12px; text-align: center; }
+
+/* Linha destacada na frase */
+.tl-phrase span:first-child {
+  color: var(--color-white);
+  font-size: 15px;
+}
+
+/* Overlay de toque */
+.tl-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-white);
+  opacity: 0;
+  transition: opacity 0.25s;
+  border-radius: var(--radius-sm);
+}
+
+.tl-img-wrap:hover .tl-overlay,
+.tl-img-wrap:active .tl-overlay {
+  opacity: 1;
+}
+
+@media (max-width: 480px) {
+  .tl-img { height: 185px; }
+  .tl-item { margin-bottom: 18px; }
+  .tl-phrase { font-size: 11px; }
+  .tl-phrase span:first-child { font-size: 13px; }
+}

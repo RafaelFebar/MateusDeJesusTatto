@@ -1,0 +1,200 @@
+/* ==================== LOCALIZAÇÃO ==================== */
+.localizacao {
+  position: relative;
+  overflow: hidden;
+  padding-top: 40px;
+}
+
+.localizacao::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('/Banner/banner.png') center / cover no-repeat;
+  opacity: 0.03;
+  pointer-events: none;
+}
+
+.localizacao .container {
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Tela "Em Viagem" ── */
+.loc__viagem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 60px 0 40px;
+  gap: 20px;
+}
+
+.loc__viagem-icon {
+  font-size: 52px;
+  line-height: 1;
+  opacity: 0.7;
+}
+
+.loc__viagem-titulo {
+  font-family: var(--font-title);
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 700;
+  color: var(--color-white);
+  font-style: italic;
+}
+
+.loc__viagem-sub {
+  font-family: var(--font-subtitle);
+  font-size: 15px;
+  font-weight: 300;
+  color: var(--color-gray);
+  line-height: 1.8;
+  max-width: 420px;
+}
+
+.loc__viagem-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  font-family: var(--font-subtitle);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-green-light);
+  text-decoration: none;
+  padding-bottom: 3px;
+  border-bottom: 1px solid rgba(37, 211, 102, 0.3);
+  transition: border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.loc__viagem-link:hover {
+  color: var(--color-white);
+  border-color: var(--color-white);
+}
+
+/* ── Grid info + mapa ── */
+.loc__grid {
+  display: grid;
+  grid-template-columns: 42fr 58fr;
+  gap: 60px;
+  align-items: stretch;
+  min-height: 380px;
+  margin-top: 32px;
+}
+
+/* ── Info ── */
+.loc__info {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  justify-content: center;
+}
+
+.loc__titulo {
+  font-family: var(--font-title);
+  font-size: clamp(28px, 3vw, 42px);
+  font-weight: 700;
+  color: var(--color-white);
+  line-height: 1.15;
+}
+
+.loc__address {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.loc__icon {
+  color: var(--color-green-light);
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.loc__rua {
+  font-size: 16px;
+  color: var(--color-white);
+  line-height: 1.5;
+}
+
+.loc__cidade {
+  font-family: var(--font-subtitle);
+  font-size: 13px;
+  color: var(--color-gray);
+  margin-top: 4px;
+  letter-spacing: 0.05em;
+}
+
+/* ── Badge ── */
+.loc__badge {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--color-black-card);
+  border-left: 2px solid var(--color-green-light);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  padding: 12px 16px;
+  font-family: var(--font-subtitle);
+  font-size: 13px;
+  color: var(--color-gray-light);
+  width: fit-content;
+}
+
+.loc__badge svg {
+  color: var(--color-green-light);
+  flex-shrink: 0;
+}
+
+/* ── Mapa ── */
+.loc__mapa-wrap {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  min-height: 380px;
+  filter: grayscale(75%) invert(92%) contrast(0.9);
+  border: 1px solid var(--color-black-border);
+}
+
+.loc__mapa-wrap iframe {
+  width: 100%;
+  height: 100%;
+  min-height: 380px;
+  display: block;
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 1024px) {
+  .loc__grid { gap: 40px; }
+}
+
+@media (max-width: 768px) {
+  .loc__grid {
+    grid-template-columns: 1fr;
+    min-height: auto;
+    gap: 32px;
+  }
+
+  .loc__mapa-wrap {
+    min-height: 260px;
+  }
+
+  .loc__mapa-wrap iframe {
+    min-height: 260px;
+  }
+}
+
+@media (max-width: 768px) {
+  .loc__grid {
+    grid-template-columns: 1fr;
+    min-height: auto;
+    gap: 32px;
+  }
+
+  .loc__mapa-wrap {
+    min-height: 280px;
+  }
+
+  .loc__titulo {
+    margin-bottom: 32px;
+  }
+}

@@ -1,0 +1,162 @@
+/* ==================== SOBRE MIM ==================== */
+.sobre {
+  position: relative;
+  padding-top: 48px;
+  overflow: hidden;
+}
+
+/* Textura do banner ao fundo */
+.sobre::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('/Banner/banner.png') center / cover no-repeat;
+  opacity: 0.04;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.sobre .container {
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Grid ── */
+.sobre__grid {
+  display: grid;
+  grid-template-columns: 45fr 55fr;
+  gap: 80px;
+  align-items: center;
+}
+
+/* ── Texto ── */
+.sobre__titulo {
+  font-size: clamp(30px, 3.2vw, 44px);
+  font-weight: 700;
+  color: var(--color-white);
+  margin-bottom: 28px;
+  line-height: 1.2;
+}
+
+.sobre__corpo {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 48px;
+}
+
+.sobre__corpo p {
+  font-size: 16px;
+  color: var(--color-gray-light);
+  line-height: 1.85;
+}
+
+/* ── Stats ── */
+.sobre__stats {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  padding-top: 24px;
+  margin-top: 8px;
+  border-top: 1px solid var(--color-black-border);
+}
+
+.sobre__stats-divider {
+  width: 1px;
+  height: 44px;
+  background: var(--color-black-border);
+  flex-shrink: 0;
+  margin: 0 28px;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.stat-item__number {
+  font-family: var(--font-title);
+  font-size: clamp(36px, 3.5vw, 52px);
+  font-weight: 900;
+  color: var(--color-white);
+  line-height: 1;
+}
+
+.stat-item__label {
+  font-family: var(--font-subtitle);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--color-gray);
+  text-transform: uppercase;
+  line-height: 1.4;
+  max-width: 110px;
+}
+
+/* ── Carousel wrapper ── */
+.sobre__carousel {
+  position: relative;
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 1024px) {
+  .sobre__grid {
+    gap: 48px;
+  }
+
+  .sobre__stats-divider {
+    margin: 0 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .sobre__grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  /* Carousel aparece antes do texto no mobile */
+  .sobre__carousel {
+    order: -1;
+  }
+
+  .sobre__stats {
+    justify-content: flex-start;
+    gap: 0;
+  }
+
+  .sobre__stats-divider {
+    margin: 0 20px;
+  }
+
+  .sobre__corpo p {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .sobre__stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    padding-top: 20px;
+  }
+
+  .sobre__stats-divider {
+    display: none;
+  }
+
+  .stat-item {
+    padding-right: 8px;
+  }
+
+  .stat-item__number {
+    font-size: 32px;
+  }
+
+  .stat-item__label {
+    font-size: 10px;
+    max-width: 100%;
+  }
+}

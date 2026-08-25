@@ -1,0 +1,56 @@
+/* ==================== LANGUAGE SELECTOR ==================== */
+.lang-selector {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.lang-selector__btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 3px;
+  border-radius: 3px;
+  opacity: 0.45;
+  transform: scale(0.88);
+  transition: opacity var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
+  line-height: 1;
+}
+
+.lang-selector__btn:hover {
+  opacity: 0.85;
+  transform: scale(1);
+}
+
+.lang-selector__btn--active {
+  opacity: 1;
+  transform: scale(1.08);
+  box-shadow: 0 0 0 1.5px rgba(255,255,255,0.25);
+  border-radius: 3px;
+}
+
+.lang-selector__flag {
+  display: inline-block !important;
+  width: 34px !important;
+  height: 25px !important;
+  border-radius: 3px;
+  overflow: hidden;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.6);
+  background-size: cover !important;
+  font-size: 25px;
+}
+
+@media (max-width: 768px) {
+  .lang-selector__flag {
+    width: 29px !important;
+    height: 21px !important;
+    font-size: 21px;
+  }
+
+  .lang-selector {
+    gap: 4px;
+  }
+}

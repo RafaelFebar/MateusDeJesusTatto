@@ -1,0 +1,122 @@
+/* ==================== DEPOIMENTOS ==================== */
+.depoimentos {
+  position: relative;
+  overflow: hidden;
+  padding-top: 40px;
+}
+
+.depoimentos::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('/Banner/banner.png') center / cover no-repeat;
+  opacity: 0.03;
+  pointer-events: none;
+}
+
+.depoimentos .container {
+  position: relative;
+  z-index: 1;
+}
+
+.dep__titulo {
+  font-size: clamp(26px, 3vw, 40px);
+  margin-bottom: 48px;
+  margin-top: 8px;
+}
+
+/* ── Carrossel ── */
+.dep__carousel {
+  position: relative;
+}
+
+.dep__track {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding-bottom: 4px;
+}
+
+.dep__track::-webkit-scrollbar { display: none; }
+
+.dep__slide {
+  flex: 0 0 calc((100% - 40px) / 3);
+  scroll-snap-align: start;
+  min-width: 0;
+}
+
+/* ── Setas ── */
+.dep__arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  background: rgba(10, 10, 10, 0.85);
+  border: 1px solid var(--color-black-border);
+  border-radius: 50%;
+  color: var(--color-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 5;
+  transition: background var(--transition-fast), border-color var(--transition-fast);
+  backdrop-filter: blur(8px);
+}
+
+.dep__arrow:hover {
+  background: rgba(10, 10, 10, 1);
+  border-color: var(--color-gray-dark);
+}
+
+.dep__arrow--prev { left: -20px; }
+.dep__arrow--next { right: -20px; }
+
+/* ── Dots ── */
+.dep__dots {
+  display: flex;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 32px;
+}
+
+.dep__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-gray-dark);
+  border: none;
+  cursor: pointer;
+  transition: background var(--transition-fast), transform var(--transition-fast);
+  padding: 0;
+}
+
+.dep__dot--active {
+  background: var(--color-white);
+  transform: scale(1.4);
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 1024px) {
+  .dep__slide {
+    flex: 0 0 calc((100% - 20px) / 2);
+  }
+
+  .dep__arrow--prev { left: -12px; }
+  .dep__arrow--next { right: -12px; }
+}
+
+@media (max-width: 768px) {
+  .dep__slide {
+    flex: 0 0 88vw;
+    max-width: 340px;
+  }
+
+  .dep__arrow { display: none; }
+
+  .dep__titulo { margin-bottom: 36px; }
+}

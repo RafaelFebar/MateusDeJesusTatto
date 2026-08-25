@@ -1,0 +1,134 @@
+/* ==================== FOOTER ==================== */
+.footer {
+  padding: 48px 0 32px;
+  margin-top: 0;
+  position: relative;
+}
+
+/* Faixa verde no topo */
+.footer__green-bar {
+  height: 2px;
+  background: linear-gradient(
+    to right,
+    transparent 0%,
+    var(--color-green-light) 30%,
+    var(--color-green) 70%,
+    transparent 100%
+  );
+  margin-bottom: 48px;
+  opacity: 0.6;
+}
+
+/* ── Topo ── */
+.footer__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+/* Logo */
+.footer__logo {
+  display: flex;
+  align-items: center;
+}
+
+.footer__logo-img {
+  height: 100px;
+  width: auto;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+  opacity: 0.85;
+}
+
+/* Redes sociais */
+.footer__social {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+
+.footer__social-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--color-gray);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+  padding: 6px 0;
+  border-bottom: 1px solid transparent;
+  transition: color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.footer__social-link:hover {
+  color: var(--color-white);
+  border-color: var(--color-gray-dark);
+}
+
+.footer__social-link--whatsapp:hover {
+  color: var(--color-green-light);
+  border-color: var(--color-green-light);
+}
+
+/* ── Rodapé ── */
+.footer__bottom {
+  border-top: 1px solid var(--color-black-border);
+  padding-top: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.footer__copy {
+  font-family: var(--font-subtitle);
+  font-size: 12px;
+  color: var(--color-gray-dark);
+  letter-spacing: 0.05em;
+}
+
+.footer__dev-link {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-subtitle);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--color-green-light);
+  text-decoration: none;
+  opacity: 0.6;
+  transition: opacity var(--transition-fast);
+}
+
+.footer__dev-link:hover {
+  opacity: 1;
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 768px) {
+  .footer__top {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 20px;
+  }
+
+  .footer__social {
+    flex-direction: column;
+    gap: 16px;
+    align-items: center;
+  }
+
+  .footer__bottom {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+  }
+}

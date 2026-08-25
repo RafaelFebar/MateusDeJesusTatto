@@ -1,0 +1,98 @@
+{
+  "nav": {
+    "sobre": "About",
+    "portfolio": "Portfolio",
+    "depoimentos": "Testimonials",
+    "localizacao": "Location",
+    "orcamento": "Book Now",
+    "redesSociais": "Social Media"
+  },
+  "hero": {
+    "especialidade": "BLACK & GRAY · REALISM",
+    "nome": "MATEUS\nDE JESUS",
+    "subtitulo": "Over 700 tattoos. Each one, unique.",
+    "cta": "Get a Quote",
+    "scroll": "scroll"
+  },
+  "sobre": {
+    "label": "ABOUT THE ARTIST",
+    "titulo": "Who is Mateus?",
+    "texto": "I am Mateus de Jesus, a professional tattoo artist since 2021, specialized in black and gray tattoos with a focus on realism. Throughout my journey, I have completed over 700 projects, always bringing authenticity, technique and personality to each one.\n\nMy differentiator is the creation of exclusive artworks, developed according to the anatomy and essence of each person, bringing a unique artistic identity to each tattoo. Every detail is crafted to enhance the body and transform the client's idea into striking, timeless art.\n\nMore than tattooing, my purpose is to provide a personalized experience, combining creativity, precision and dedication in every project.",
+    "stats": {
+      "trabalhos": "Tattoos completed",
+      "anos": "Years of experience",
+      "exclusivas": "Exclusive artworks"
+    }
+  },
+  "portfolio": {
+    "label": "SELECTED WORKS",
+    "titulo": "The Work Speaks for Itself",
+    "verMais": "View more work",
+    "verMenos": "View less",
+    "frases": [
+      "Skin\nas canvas.",
+      "Art that lasts\na lifetime.",
+      "Every line,\na story.",
+      "Realism\nthat breathes.",
+      "Shadow & light\neternalized.",
+      "From pencil\nto needle.",
+      "Exclusive\nby nature.",
+      "700+\nstories marked."
+    ]
+  },
+  "depoimentos": {
+    "label": "WHAT CLIENTS SAY",
+    "titulo": "Real Experiences",
+    "cards": [
+      { "nome": "Ana Lima",       "cidade": "São Paulo, SP",   "estrelas": 5, "texto": "Incredible experience! Mateus understood exactly what I wanted and delivered beyond my expectations. The tattoo turned out perfect." },
+      { "nome": "Carlos Souza",   "cidade": "Campinas, SP",    "estrelas": 5, "texto": "Impeccable professionalism. The artwork turned out much better than I imagined. The black and gray realism is on another level." },
+      { "nome": "Fernanda Costa", "cidade": "São Paulo, SP",   "estrelas": 5, "texto": "The level of detail is impressive. Everyone gave me compliments. I will definitely come back for the next piece." },
+      { "nome": "Rafael Mendes",  "cidade": "Santo André, SP", "estrelas": 5, "texto": "Personalized service from start to finish. Mateus created a completely exclusive artwork for me, went beyond expectations." },
+      { "nome": "Juliana Rocha",  "cidade": "São Paulo, SP",   "estrelas": 5, "texto": "I have had 3 tattoos done by Mateus and each one was more incredible than the last. An exceptional artist." },
+      { "nome": "Bruno Alves",    "cidade": "Guarulhos, SP",   "estrelas": 5, "texto": "Technique on another level. The tattoo looks like a photograph on skin. Highly recommend for anyone wanting realism." }
+    ]
+  },
+  "localizacao": {
+    "label": "WHERE TO FIND US",
+    "titulo": "Koss Tattoo Studio",
+    "endereco": "Alameda Terracota 215, SI 908",
+    "cidade": "São Paulo · SP · Brazil",
+    "info": "By appointment only",
+    "cta": "Get a Quote",
+    "viagemTitulo": "On the road.",
+    "viagemSub": "Mateus currently has no fixed location — he’s traveling, bringing his work wherever he goes.",
+    "viagemInstagram": "Follow on Instagram"
+  },
+  "orcamento": {
+    "label": "GET A QUOTE",
+    "titulo": "Let's Create Something Unique",
+    "subtitulo": "Fill out the form and we will get in touch to schedule your session.",
+    "campos": {
+      "nome": "Full name",
+      "nomePlaceholder": "Your full name",
+      "email": "E-mail",
+      "emailPlaceholder": "your@email.com",
+      "whatsapp": "WhatsApp",
+      "whatsappPlaceholder": "(11) 99999-9999",
+      "estilo": "Desired style",
+      "estiloOpcoes": ["Black and Gray Realism", "Portrait", "Fineline", "Geometric", "Other"],
+      "estiloPlaceholder": "Select a style",
+      "local": "Body placement",
+      "localPlaceholder": "E.g.: right arm, back...",
+      "tamanho": "Approximate size",
+      "tamanhoOpcoes": ["Small (up to 5cm)", "Medium (5–15cm)", "Large (15–30cm)", "Full piece"],
+      "tamanhoPlaceholder": "Select a size",
+      "mensagem": "Your message",
+      "mensagemPlaceholder": "Describe your idea, references, colors...",
+      "referencia": "Reference images (optional)",
+      "referenciaInfo": "You can send your reference images directly on WhatsApp after contact."
+    },
+    "enviar": "Send via WhatsApp",
+    "enviando": "Opening WhatsApp...",
+    "aviso": "Your information is secure and confidential."
+  },
+  "footer": {
+    "copyright": "© 2026 Mateus de Jesus · All rights reserved.",
+    "devCta": "Like the site? Talk to the developer!"
+  }
+}
