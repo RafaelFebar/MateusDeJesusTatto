@@ -45,13 +45,13 @@ const Footer = () => {
               <span>jesusinktattooo</span>
             </a>
             <a
-              href="https://wa.me/5511994752850"
+              href="https://wa.me/5511988354533"
               target="_blank"
               rel="noopener noreferrer"
               className="footer__social-link footer__social-link--whatsapp"
             >
               <FaWhatsapp size={18} />
-              <span>+55 11 99475-2850</span>
+              <span>+55 11 98835-4533</span>
             </a>
           </div>
 

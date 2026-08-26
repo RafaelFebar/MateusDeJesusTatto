@@ -44,7 +44,7 @@ const Orcamento = () => {
     setLoading(true)
     const msg = formatWhatsAppMessage(form)
     setTimeout(() => {
-      window.open(`https://wa.me/5511994752850?text=${encodeURIComponent(msg)}`, '_blank')
+      window.open(`https://wa.me/5511988354533?text=${encodeURIComponent(msg)}`, '_blank')
       setLoading(false)
     }, 800)
   }
