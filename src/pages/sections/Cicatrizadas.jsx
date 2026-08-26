@@ -56,7 +56,8 @@ const Cicatrizadas = () => {
   const [current, setCurrent] = useState(0)
   const [paused, setPaused] = useState(false)
   const [lightboxIndex, setLightboxIndex] = useState(null)
-  const total = HEALED_IMAGE_PAGES.length
+  const totalPages = HEALED_IMAGE_PAGES.length
+  const totalImages = HEALED_IMAGES.length
 
   const scrollTo = useCallback((index) => {
     const track = trackRef.current
@@ -81,11 +82,11 @@ const Cicatrizadas = () => {
     setCurrent(nextCurrent)
   }, [])
 
-  const next = useCallback(() => scrollTo((current + 1) % total), [current, scrollTo, total])
-  const prev = () => scrollTo((current - 1 + total) % total)
+  const next = useCallback(() => scrollTo((current + 1) % totalPages), [current, scrollTo, totalPages])
+  const prev = () => scrollTo((current - 1 + totalPages) % totalPages)
   const closeLightbox = () => setLightboxIndex(null)
-  const previousImage = () => setLightboxIndex((index) => (index - 1 + total) % total)
-  const nextImage = () => setLightboxIndex((index) => (index + 1) % total)
+  const previousImage = () => setLightboxIndex((index) => (index - 1 + totalImages) % totalImages)
+  const nextImage = () => setLightboxIndex((index) => (index + 1) % totalImages)
 
   useEffect(() => {
     if (paused) return
