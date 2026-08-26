@@ -28,15 +28,17 @@ const Hero = () => {
 
         {/* Texto esquerda */}
         <div className="hero__text">
-          <motion.p className="hero__label" {...fadeUp(0.15)}>
-            {t('hero.especialidade')}
-          </motion.p>
+          <div className="hero__heading">
+            <motion.p className="hero__label" {...fadeUp(0.15)}>
+              {t('hero.especialidade')}
+            </motion.p>
 
-          <motion.h1 className="hero__title" {...fadeUp(0.35)}>
-            {titleLines.map((line, i) => (
-              <span key={i} className="hero__title-line">{line}</span>
-            ))}
-          </motion.h1>
+            <motion.h1 className="hero__title" {...fadeUp(0.35)}>
+              {titleLines.map((line, i) => (
+                <span key={i} className="hero__title-line">{line}</span>
+              ))}
+            </motion.h1>
+          </div>
 
           <motion.p className="hero__subtitle" {...fadeUp(0.55)}>
             {t('hero.subtitulo')}
