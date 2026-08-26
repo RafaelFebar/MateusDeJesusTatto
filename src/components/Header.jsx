@@ -33,7 +33,7 @@ const Header = () => {
 
           <div className="header__logo">
             <a href="#hero" aria-label="MateusTatto">
-              <img src="/logo/logo.png" alt="MateusTatto" className="header__logo-img" />
+              <img src="/logo/logo.webp" alt="MateusTatto" className="header__logo-img" />
             </a>
           </div>
 

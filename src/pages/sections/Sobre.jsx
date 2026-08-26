@@ -6,11 +6,11 @@ import ImageCarousel from '@components/ImageCarousel'
 import './Sobre.css'
 
 const FOTOS_MATEUS = [
-  '/FotosMateus/DSC01186.JPG.jpeg',
-  '/FotosMateus/IMG_0375.JPG.jpeg',
-  '/FotosMateus/IMG_0376.JPG.jpeg',
-  '/FotosMateus/IMG_0537.JPG.jpeg',
-  '/FotosMateus/IMG_9808.PNG',
+  '/FotosMateus/DSC01186.JPG.webp',
+  '/FotosMateus/IMG_0375.JPG.webp',
+  '/FotosMateus/IMG_0376.JPG.webp',
+  '/FotosMateus/IMG_0537.JPG.webp',
+  '/FotosMateus/IMG_9808.webp',
 ]
 
 /* ── Count-up stat ── */

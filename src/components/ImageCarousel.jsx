@@ -33,13 +33,14 @@ const ImageCarousel = ({
     >
       {/* Track de imagens */}
       <div className="ic-track">
-        {images.map((src, i) => (
+        {images.map((src, i) => i === current && (
           <img
-            key={i}
+            key={src}
             src={src}
             alt={`Foto ${i + 1}`}
-            className={`ic-img${i === current ? ' ic-img--active' : ''}`}
+            className="ic-img ic-img--active"
             loading="lazy"
+            decoding="async"
           />
         ))}
       </div>

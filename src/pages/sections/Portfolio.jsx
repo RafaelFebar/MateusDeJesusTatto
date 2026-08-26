@@ -6,18 +6,18 @@ import SectionLabel from '@components/SectionLabel'
 import './Portfolio.css'
 
 const PORTFOLIO_IMAGES = [
-  '/Portfolio/DSC01068.JPG.jpeg',
-  '/Portfolio/DSC07476.JPG.jpeg',
-  '/Portfolio/DSC07477.JPG.jpeg',
-  '/Portfolio/DSC07837.JPG.jpeg',
-  '/Portfolio/DSC07852.JPG.jpeg',
-  '/Portfolio/DSC08049.JPG.jpeg',
-  '/Portfolio/DSC08420.JPG.jpeg',
-  '/Portfolio/DSC08864.JPG.jpeg',
+  'DSC01068.JPG',
+  'DSC07476.JPG',
+  'DSC07477.JPG',
+  'DSC07837.JPG',
+  'DSC07852.JPG',
+  'DSC08049.JPG',
+  'DSC08420.JPG',
+  'DSC08864.JPG',
 ]
 
 /* ── Item masonry (desktop) ── */
-const PortfolioItem = ({ src, index, onOpen }) => (
+const PortfolioItem = ({ image, index, onOpen }) => (
   <motion.div
     className="pf-item"
     initial={{ opacity: 0, y: 56 }}
@@ -27,7 +27,14 @@ const PortfolioItem = ({ src, index, onOpen }) => (
     onClick={() => onOpen(index)}
   >
     <motion.div className="pf-item__inner" whileHover="hover">
-      <img src={src} alt={`Tatuagem ${index + 1}`} className="pf-item__img" loading="lazy" />
+      <img
+        src={`/Portfolio/thumbs/${image}.webp`}
+        alt={`Tatuagem ${index + 1}`}
+        className="pf-item__img"
+        loading="lazy"
+        decoding="async"
+        sizes="(max-width: 768px) 42vw, (max-width: 1200px) 33vw, 360px"
+      />
       <motion.div className="pf-item__overlay" variants={{ hover: { opacity: 1 } }} initial={{ opacity: 0 }} transition={{ duration: 0.25 }}>
         <motion.div className="pf-item__zoom" variants={{ hover: { opacity: 1, scale: 1 } }} initial={{ opacity: 0, scale: 0.75 }} transition={{ duration: 0.25 }}>
           <FiZoomIn size={24} />
@@ -38,7 +45,7 @@ const PortfolioItem = ({ src, index, onOpen }) => (
 )
 
 /* ── Item timeline (mobile) ── */
-const TimelineItem = ({ src, index, phrase, onOpen }) => {
+const TimelineItem = ({ image, index, phrase, onOpen }) => {
   const isLeft = index % 2 === 0
   return (
     <motion.div
@@ -49,7 +56,14 @@ const TimelineItem = ({ src, index, phrase, onOpen }) => {
       viewport={{ once: true, margin: '-140px' }}
     >
       <div className="tl-img-wrap" onClick={() => onOpen(index)}>
-        <img src={src} alt={`Tatuagem ${index + 1}`} className="tl-img" loading="lazy" />
+        <img
+          src={`/Portfolio/thumbs/${image}.webp`}
+          alt={`Tatuagem ${index + 1}`}
+          className="tl-img"
+          loading="lazy"
+          decoding="async"
+          sizes="42vw"
+        />
         <div className="tl-overlay"><FiZoomIn size={18} /></div>
       </div>
       <div className="tl-dot" />
@@ -77,8 +91,8 @@ const TimelineMobile = ({ images, phrases, onOpen }) => {
         <motion.div className="tl-fill" style={{ scaleY }} />
       </div>
 
-      {images.map((src, i) => (
-        <TimelineItem key={i} src={src} index={i} phrase={phrases[i]} onOpen={onOpen} />
+      {images.map((image, i) => (
+        <TimelineItem key={image} image={image} index={i} phrase={phrases[i]} onOpen={onOpen} />
       ))}
     </div>
   )
@@ -100,7 +114,7 @@ const Lightbox = ({ images, currentIndex, onClose, onPrev, onNext }) => (
       </button>
       <motion.img
         key={currentIndex}
-        src={images[currentIndex]}
+        src={`/Portfolio/full/${images[currentIndex]}.webp`}
         alt={`Tatuagem ${currentIndex + 1}`}
         className="pf-lightbox__img"
         initial={{ opacity: 0, scale: 0.94 }}
@@ -145,8 +159,8 @@ const Portfolio = () => {
           {/* Desktop: masonry grid */}
           <div className="portfolio__grid-wrapper">
             <div className="portfolio__grid">
-              {PORTFOLIO_IMAGES.map((src, i) => (
-                <PortfolioItem key={src} src={src} index={i} onOpen={open} />
+              {PORTFOLIO_IMAGES.map((image, i) => (
+                <PortfolioItem key={image} image={image} index={i} onOpen={open} />
               ))}
             </div>
           </div>

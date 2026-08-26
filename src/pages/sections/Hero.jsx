@@ -19,7 +19,7 @@ const Hero = () => {
 
       {/* ── Background ── */}
       <div className="hero__bg">
-        <img src="/Banner/banner.png" alt="" className="hero__bg-img" />
+        <img src="/Banner/banner.webp" alt="" className="hero__bg-img" fetchPriority="high" />
         <div className="hero__bg-overlay" />
       </div>
 
@@ -61,9 +61,10 @@ const Hero = () => {
           transition={{ duration: 1.1, delay: 0.45, ease: [0.16, 1, 0.3, 1] }}
         >
           <img
-            src="/FotosMateus/SemFundo.png"
+            src="/FotosMateus/SemFundo.webp"
             alt="Mateus de Jesus — Tatuador"
             className="hero__photo"
+            fetchPriority="high"
           />
         </motion.div>
 

@@ -22,7 +22,7 @@ const Footer = () => {
         <div className="footer__top">
 
           <div className="footer__logo">
-            <img src="/logo/logo.png" alt="MateusTatto" className="footer__logo-img" />
+            <img src="/logo/logo.webp" alt="MateusTatto" className="footer__logo-img" />
           </div>
 
           <div className="footer__social">

@@ -9,7 +9,6 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: url('/Banner/banner.png') center / cover no-repeat;
   opacity: 0.035;
   pointer-events: none;
 }
