@@ -40,6 +40,10 @@
       "700+\nhistorias marcadas."
     ]
   },
+  "cicatrizadas": {
+    "label": "TATUAJES CICATRIZADOS",
+    "titulo": "El Resultado Habla por Sí Solo"
+  },
   "depoimentos": {
     "label": "LO QUE DICEN LOS CLIENTES",
     "titulo": "Experiencias Reales",

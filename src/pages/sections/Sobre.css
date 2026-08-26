@@ -5,17 +5,6 @@
   overflow: hidden;
 }
 
-/* Textura do banner ao fundo */
-.sobre::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: url('/Banner/banner.webp') center / cover no-repeat;
-  opacity: 0.04;
-  pointer-events: none;
-  z-index: 0;
-}
-
 .sobre .container {
   position: relative;
   z-index: 1;

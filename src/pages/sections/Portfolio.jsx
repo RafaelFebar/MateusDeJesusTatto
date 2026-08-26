@@ -8,8 +8,8 @@ import './Portfolio.css'
 const PORTFOLIO_IMAGES = [
   'DSC01068.JPG',
   'DSC07476.JPG',
-  'DSC07477.JPG',
-  'DSC07837.JPG',
+  'DSC09931.JPG',
+  'DSC09733.JPG',
   'DSC07852.JPG',
   'DSC08049.JPG',
   'DSC08420.JPG',

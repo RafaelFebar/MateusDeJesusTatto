@@ -22,6 +22,20 @@ const Depoimentos = () => {
     setCurrent(index)
   }, [])
 
+  const updateCurrentFromScroll = useCallback(() => {
+    const track = trackRef.current
+    if (!track) return
+
+    const nextCurrent = Array.from(track.children).reduce((closestIndex, slide, index) => (
+      Math.abs(slide.offsetLeft - track.scrollLeft)
+        < Math.abs(track.children[closestIndex].offsetLeft - track.scrollLeft)
+        ? index
+        : closestIndex
+    ), 0)
+
+    setCurrent(nextCurrent)
+  }, [])
+
   const next = useCallback(() => scrollTo((current + 1) % total), [current, total, scrollTo])
   const prev = () => scrollTo((current - 1 + total) % total)
 
@@ -51,7 +65,7 @@ const Depoimentos = () => {
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
         >
-          <div ref={trackRef} className="dep__track">
+          <div ref={trackRef} className="dep__track" onScroll={updateCurrentFromScroll}>
             {cards.map((card, i) => (
               <div key={i} className="dep__slide">
                 <Card

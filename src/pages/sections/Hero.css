@@ -118,29 +118,31 @@
 .hero__photo {
   position: absolute;
   bottom: 0;
-  max-height: 105vh;
+  max-height: 95svh;
   width: auto;
-  max-width: 115%;
+  max-width: 95%;
   object-fit: contain;
   object-position: bottom center;
 
   /* Fade progressivo: sumindo nas bordas e no rodapé */
   -webkit-mask-image:
-    linear-gradient(to bottom, transparent 0%, black 12%, black 52%, transparent 94%),
-    linear-gradient(to left,   transparent 0%, black 18%);
+    linear-gradient(to bottom, transparent 0%, black 4%, black 62%, transparent 92%),
+    linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
   -webkit-mask-composite: source-in;
   mask-image:
-    linear-gradient(to bottom, transparent 0%, black 12%, black 52%, transparent 94%),
-    linear-gradient(to left,   transparent 0%, black 18%);
+    linear-gradient(to bottom, transparent 0%, black 4%, black 62%, transparent 92%),
+    linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
   mask-composite: intersect;
 
-  filter: drop-shadow(-24px 0 48px rgba(0, 0, 0, 0.9));
+  filter:
+    drop-shadow(0 0 28px rgba(0, 0, 0, 0.24))
+    drop-shadow(-24px 0 48px rgba(0, 0, 0, 0.9));
 }
 
 /* ── Scroll hint ── */
 .hero__scroll-hint {
   position: absolute;
-  bottom: -18px;
+  bottom: 12px;
   left: 50%;
   transform: translateX(-50%);
   display: flex;

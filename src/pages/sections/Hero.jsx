@@ -61,7 +61,7 @@ const Hero = () => {
           transition={{ duration: 1.1, delay: 0.45, ease: [0.16, 1, 0.3, 1] }}
         >
           <img
-            src="/FotosMateus/SemFundo.webp"
+            src="/FotosMateus/Mateus.webp"
             alt="Mateus de Jesus — Tatuador"
             className="hero__photo"
             fetchPriority="high"

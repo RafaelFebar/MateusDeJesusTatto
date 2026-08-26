@@ -5,6 +5,7 @@ import Hero from './sections/Hero.jsx'
 
 const Sobre = lazy(() => import('./sections/Sobre.jsx'))
 const Portfolio = lazy(() => import('./sections/Portfolio.jsx'))
+const Cicatrizadas = lazy(() => import('./sections/Cicatrizadas.jsx'))
 const Depoimentos = lazy(() => import('./sections/Depoimentos.jsx'))
 const Localizacao = lazy(() => import('./sections/Localizacao.jsx'))
 const Orcamento = lazy(() => import('./sections/Orcamento.jsx'))
@@ -18,6 +19,7 @@ function Home() {
         <Suspense fallback={null}>
           <Sobre />
           <Portfolio />
+          <Cicatrizadas />
           <Depoimentos />
           <Localizacao />
           <Orcamento />

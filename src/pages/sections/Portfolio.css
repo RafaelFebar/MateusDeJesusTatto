@@ -5,16 +5,6 @@
   padding-top: 40px;
 }
 
-.portfolio::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: url('/Banner/banner.webp') center / cover no-repeat;
-  opacity: 0.035;
-  pointer-events: none;
-  z-index: 0;
-}
-
 .portfolio .container {
   position: relative;
   z-index: 1;
