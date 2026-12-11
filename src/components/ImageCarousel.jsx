@@ -33,16 +33,21 @@ const ImageCarousel = ({
     >
       {/* Track de imagens */}
       <div className="ic-track">
-        {images.map((src, i) => i === current && (
-          <img
-            key={src}
-            src={src}
-            alt={`Foto ${i + 1}`}
-            className="ic-img ic-img--active"
-            loading="lazy"
-            decoding="async"
-          />
-        ))}
+        {images.map((image, i) => {
+          const src = typeof image === 'string' ? image : image.src
+          const fit = typeof image === 'string' ? 'cover' : image.fit
+
+          return i === current && (
+            <img
+              key={src}
+              src={src}
+              alt={`Foto ${i + 1}`}
+              className={`ic-img ic-img--active${fit === 'contain' ? ' ic-img--contain' : ''}`}
+              loading="lazy"
+              decoding="async"
+            />
+          )
+        })}
       </div>
 
       {/* Setas */}

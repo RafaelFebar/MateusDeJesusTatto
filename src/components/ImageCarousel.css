@@ -33,6 +33,11 @@
   pointer-events: auto;
 }
 
+.ic-img--contain {
+  object-fit: contain;
+  object-position: center;
+}
+
 /* ── Setas ── */
 .ic-btn {
   position: absolute;
