@@ -1,31 +1,48 @@
+import { useRef } from 'react'
 import { useTranslation } from 'react-i18next'
+import { FiChevronDown } from 'react-icons/fi'
 import 'flag-icons/css/flag-icons.min.css'
 import './LanguageSelector.css'
 
 const LANGUAGES = [
-  { code: 'pt', countryCode: 'br', label: 'PT' },
-  { code: 'en', countryCode: 'us', label: 'EN' },
-  { code: 'es', countryCode: 'es', label: 'ES' },
+  { code: 'pt', countryCode: 'br', label: 'Português' },
+  { code: 'en', countryCode: 'us', label: 'English' },
+  { code: 'es', countryCode: 'es', label: 'Español' },
+  { code: 'fr', countryCode: 'fr', label: 'Français' },
 ]
 
 const LanguageSelector = () => {
   const { i18n } = useTranslation()
+  const selectorRef = useRef(null)
   const currentLang = i18n.language?.split('-')[0] || 'pt'
+  const selectedLanguage = LANGUAGES.find(({ code }) => code === currentLang) || LANGUAGES[0]
+
+  const changeLanguage = (code) => {
+    i18n.changeLanguage(code)
+    selectorRef.current.open = false
+  }
 
   return (
-    <div className="lang-selector">
-      {LANGUAGES.map(({ code, countryCode, label }) => (
-        <button
-          key={code}
-          className={`lang-selector__btn${currentLang === code ? ' lang-selector__btn--active' : ''}`}
-          onClick={() => i18n.changeLanguage(code)}
-          aria-label={`Mudar idioma para ${label}`}
-          title={label}
-        >
-          <span className={`fi fi-${countryCode} lang-selector__flag`} />
-        </button>
-      ))}
-    </div>
+    <details className="lang-selector" ref={selectorRef}>
+      <summary className="lang-selector__toggle" aria-label="Selecionar idioma">
+        <span className="lang-selector__label">Idioma</span>
+        <span className={`fi fi-${selectedLanguage.countryCode} lang-selector__flag`} aria-hidden="true" />
+        <FiChevronDown className="lang-selector__chevron" aria-hidden="true" />
+      </summary>
+      <div className="lang-selector__options">
+        {LANGUAGES.map(({ code, countryCode, label }) => (
+          <button
+            key={code}
+            className={`lang-selector__option${currentLang === code ? ' lang-selector__option--active' : ''}`}
+            onClick={() => changeLanguage(code)}
+            aria-current={currentLang === code ? 'true' : undefined}
+          >
+            <span className={`fi fi-${countryCode} lang-selector__flag`} aria-hidden="true" />
+            <span>{label}</span>
+          </button>
+        ))}
+      </div>
+    </details>
   )
 }
 

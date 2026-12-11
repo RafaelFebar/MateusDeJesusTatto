@@ -1,0 +1,102 @@
+{
+  "nav": {
+    "sobre": "À propos",
+    "portfolio": "Portfolio",
+    "depoimentos": "Témoignages",
+    "localizacao": "Localisation",
+    "orcamento": "Devis",
+    "redesSociais": "Réseaux sociaux"
+  },
+  "hero": {
+    "especialidade": "NOIR & GRIS · RÉALISME",
+    "nome": "MATEUS\nDE JESUS",
+    "subtitulo": "Plus de 700 réalisations, l’art gravé dans la peau.",
+    "cta": "Demander un devis",
+    "scroll": "défiler"
+  },
+  "sobre": {
+    "label": "À PROPOS DE L’ARTISTE",
+    "titulo": "Qui est Mateus ?",
+    "texto": "Je suis Mateus de Jesus, tatoueur professionnel depuis 2021, spécialisé dans les tatouages noir et gris, avec une prédilection pour le réalisme. Au fil de mon parcours, j’ai réalisé plus de 700 tatouages, en apportant toujours authenticité, technique et personnalité à chaque projet.\n\nMa particularité réside dans la création de dessins exclusifs, conçus selon l’anatomie et l’essence de chaque personne, afin de donner à chaque tatouage une identité artistique unique. Chaque détail est pensé pour mettre le corps en valeur et transformer l’idée du client en une œuvre marquante et intemporelle.\n\nAu-delà du tatouage, mon objectif est de proposer une expérience personnalisée, alliant créativité, précision et dévouement à chaque réalisation.",
+    "stats": {
+      "trabalhos": "Tatouages réalisés",
+      "anos": "Années d’expérience",
+      "exclusivas": "Dessins exclusifs"
+    }
+  },
+  "portfolio": {
+    "label": "SÉLECTION DE RÉALISATIONS",
+    "titulo": "Le travail parle de lui-même",
+    "verMais": "Voir plus de réalisations",
+    "verMenos": "Voir moins",
+    "frases": [
+      "La peau\ncomme toile.",
+      "L’art qui dure\ntoute une vie.",
+      "Chaque ligne,\nune histoire.",
+      "Un réalisme\nvivant.",
+      "Ombre et lumière\npour l’éternité.",
+      "Du crayon\nà l’aiguille.",
+      "Unique\npar nature.",
+      "700+\nhistoires gravées."
+    ]
+  },
+  "cicatrizadas": {
+    "label": "TATOUAGES CICATRISÉS",
+    "titulo": "Le résultat parle de lui-même"
+  },
+  "depoimentos": {
+    "label": "CE QU’EN DISENT LES CLIENTS",
+    "titulo": "Des expériences authentiques",
+    "cards": [
+      { "nome": "Ana Lima", "cidade": "São Paulo, SP", "estrelas": 5, "texto": "Une expérience incroyable ! Mateus a parfaitement compris ce que je voulais et a dépassé mes attentes. Le tatouage est magnifique." },
+      { "nome": "Carlos Souza", "cidade": "Campinas, SP", "estrelas": 5, "texto": "Un professionnalisme irréprochable. Le dessin est bien meilleur que ce que j’imaginais. Le réalisme en noir et gris est d’un autre niveau." },
+      { "nome": "Fernanda Costa", "cidade": "São Paulo, SP", "estrelas": 5, "texto": "Le souci du détail est impressionnant. Tout le monde m’a complimentée. Je reviendrai sans hésiter pour mon prochain tatouage." },
+      { "nome": "Rafael Mendes", "cidade": "Santo André, SP", "estrelas": 5, "texto": "Un accompagnement personnalisé du début à la fin. Mateus a créé un dessin entièrement unique pour moi, au-delà de mes attentes." },
+      { "nome": "Juliana Rocha", "cidade": "São Paulo, SP", "estrelas": 5, "texto": "J’ai déjà fait trois tatouages avec Mateus et chacun est plus incroyable que le précédent. Un artiste exceptionnel." },
+      { "nome": "Bruno Alves", "cidade": "Guarulhos, SP", "estrelas": 5, "texto": "Une technique remarquable. Le tatouage ressemble à une photographie sur la peau. Je le recommande vivement aux amateurs de réalisme." }
+    ]
+  },
+  "localizacao": {
+    "label": "OÙ NOUS TROUVER",
+    "titulo": "Koss Tattoo Studio",
+    "endereco": "Alameda Terracota 215, SI 908",
+    "cidade": "São Paulo · SP · Brésil",
+    "info": "Sur rendez-vous uniquement",
+    "cta": "Demander un devis",
+    "viagemTitulo": "En déplacement.",
+    "viagemSub": "Mateus n’a actuellement pas de lieu fixe : il voyage et emmène son travail partout avec lui.",
+    "viagemInstagram": "Suivez-le sur Instagram"
+  },
+  "orcamento": {
+    "label": "DEMANDER UN DEVIS",
+    "titulo": "Créons quelque chose d’unique",
+    "subtitulo": "Remplissez le formulaire et nous vous contacterons pour organiser votre séance.",
+    "campos": {
+      "nome": "Nom complet",
+      "nomePlaceholder": "Votre nom complet",
+      "email": "E-mail",
+      "emailPlaceholder": "votre@email.com",
+      "whatsapp": "WhatsApp",
+      "whatsappPlaceholder": "(11) 99999-9999",
+      "estilo": "Style souhaité",
+      "estiloOpcoes": ["Réalisme noir et gris", "Portrait", "Fineline", "Géométrique", "Autre"],
+      "estiloPlaceholder": "Choisissez un style",
+      "local": "Emplacement sur le corps",
+      "localPlaceholder": "Ex. : bras droit, dos...",
+      "tamanho": "Taille approximative",
+      "tamanhoOpcoes": ["Petit (jusqu’à 5 cm)", "Moyen (5–15 cm)", "Grand (15–30 cm)", "Pièce complète"],
+      "tamanhoPlaceholder": "Choisissez une taille",
+      "mensagem": "Votre message",
+      "mensagemPlaceholder": "Décrivez votre idée, vos références, les couleurs...",
+      "referencia": "Images de référence (facultatif)",
+      "referenciaInfo": "Vous pourrez envoyer vos images de référence directement sur WhatsApp après notre prise de contact."
+    },
+    "enviar": "Envoyer par WhatsApp",
+    "enviando": "Ouverture de WhatsApp...",
+    "aviso": "Vos informations restent sécurisées et confidentielles."
+  },
+  "footer": {
+    "copyright": "© 2026 Mateus de Jesus · Tous droits réservés.",
+    "devCta": "Le site vous plaît ? Contactez le développeur !"
+  }
+}
