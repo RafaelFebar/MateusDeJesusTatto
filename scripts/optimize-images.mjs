@@ -25,6 +25,8 @@ async function optimize(input, destination, width, quality) {
 }
 
 const aboutImages = [
+  'Premiacao-3o-lugar.jpeg',
+  'Premio-escultura.jpeg',
   'DSC01186.JPG.jpeg',
   'IMG_0375.JPG.jpeg',
   'IMG_0376.JPG.jpeg',

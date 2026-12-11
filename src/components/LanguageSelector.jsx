@@ -12,7 +12,7 @@ const LANGUAGES = [
 ]
 
 const LanguageSelector = () => {
-  const { i18n } = useTranslation()
+  const { i18n, t } = useTranslation()
   const selectorRef = useRef(null)
   const currentLang = i18n.language?.split('-')[0] || 'pt'
   const selectedLanguage = LANGUAGES.find(({ code }) => code === currentLang) || LANGUAGES[0]
@@ -24,8 +24,8 @@ const LanguageSelector = () => {
 
   return (
     <details className="lang-selector" ref={selectorRef}>
-      <summary className="lang-selector__toggle" aria-label="Selecionar idioma">
-        <span className="lang-selector__label">Idioma</span>
+      <summary className="lang-selector__toggle" aria-label={t('languageSelector.label')}>
+        <span className="lang-selector__label">{t('languageSelector.label')}</span>
         <span className={`fi fi-${selectedLanguage.countryCode} lang-selector__flag`} aria-hidden="true" />
         <FiChevronDown className="lang-selector__chevron" aria-hidden="true" />
       </summary>

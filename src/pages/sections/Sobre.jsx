@@ -6,6 +6,8 @@ import ImageCarousel from '@components/ImageCarousel'
 import './Sobre.css'
 
 const FOTOS_MATEUS = [
+  '/FotosMateus/Premiacao-3o-lugar.webp',
+  '/FotosMateus/Premio-escultura.webp',
   '/FotosMateus/DSC01186.JPG.webp',
   '/FotosMateus/IMG_0375.JPG.webp',
   '/FotosMateus/IMG_0376.JPG.webp',

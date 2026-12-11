@@ -1,4 +1,7 @@
 {
+  "languageSelector": {
+    "label": "Langue"
+  },
   "nav": {
     "sobre": "À propos",
     "portfolio": "Portfolio",
