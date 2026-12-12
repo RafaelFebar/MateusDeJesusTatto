@@ -27,6 +27,17 @@
   line-height: 1.2;
 }
 
+.sobre__conquista {
+  margin: -8px 0 24px;
+  padding-left: 14px;
+  border-left: 2px solid var(--color-green-light);
+  color: var(--color-white);
+  font-family: var(--font-subtitle);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
 .sobre__corpo {
   display: flex;
   flex-direction: column;

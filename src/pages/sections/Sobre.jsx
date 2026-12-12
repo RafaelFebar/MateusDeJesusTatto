@@ -63,6 +63,7 @@ const Sobre = () => {
             viewport={{ once: true, margin: '-80px' }}
           >
             <h2 className="sobre__titulo">{t('sobre.titulo')}</h2>
+            <p className="sobre__conquista">{t('sobre.conquista')}</p>
 
             <div className="sobre__corpo">
               {paragraphs.map((p, i) => (
