@@ -41,7 +41,7 @@ const Depoimentos = () => {
 
   useEffect(() => {
     if (paused) return
-    const id = setInterval(next, 4000)
+    const id = setInterval(next, 7500)
     return () => clearInterval(id)
   }, [paused, next])
 

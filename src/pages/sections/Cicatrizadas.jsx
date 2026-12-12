@@ -18,6 +18,7 @@ const HEALED_IMAGE_PAGES = [
   HEALED_IMAGES.slice(0, 3),
   HEALED_IMAGES.slice(3, 6),
 ]
+const HEALED_IMAGE_PAGES_WITH_LOOP = [...HEALED_IMAGE_PAGES, HEALED_IMAGE_PAGES[0]]
 
 const Lightbox = ({ currentIndex, onClose, onNext, onPrev, title }) => (
   <AnimatePresence>
@@ -59,14 +60,15 @@ const Cicatrizadas = () => {
   const totalPages = HEALED_IMAGE_PAGES.length
   const totalImages = HEALED_IMAGES.length
 
-  const scrollTo = useCallback((index) => {
+  const scrollTo = useCallback((index, wrapForward = false) => {
     const track = trackRef.current
     if (!track) return
 
-    const slide = track.children[index]
+    const targetIndex = wrapForward && index === 0 ? totalPages : index
+    const slide = track.children[targetIndex]
     if (slide) track.scrollTo({ left: slide.offsetLeft, behavior: 'smooth' })
     setCurrent(index)
-  }, [])
+  }, [totalPages])
 
   const updateCurrentFromScroll = useCallback(() => {
     const track = trackRef.current
@@ -79,10 +81,19 @@ const Cicatrizadas = () => {
         : closestIndex
     ), 0)
 
-    setCurrent(nextCurrent)
-  }, [])
+    if (nextCurrent === totalPages) {
+      track.scrollLeft = 0
+      setCurrent(0)
+      return
+    }
 
-  const next = useCallback(() => scrollTo((current + 1) % totalPages), [current, scrollTo, totalPages])
+    setCurrent(nextCurrent)
+  }, [totalPages])
+
+  const next = useCallback(() => {
+    const nextPage = (current + 1) % totalPages
+    scrollTo(nextPage, current === totalPages - 1)
+  }, [current, scrollTo, totalPages])
   const prev = () => scrollTo((current - 1 + totalPages) % totalPages)
   const closeLightbox = () => setLightboxIndex(null)
   const previousImage = () => setLightboxIndex((index) => (index - 1 + totalImages) % totalImages)
@@ -90,7 +101,7 @@ const Cicatrizadas = () => {
 
   useEffect(() => {
     if (paused) return
-    const interval = setInterval(next, 4000)
+    const interval = setInterval(next, 7500)
     return () => clearInterval(interval)
   }, [next, paused])
 
@@ -113,10 +124,13 @@ const Cicatrizadas = () => {
           onMouseLeave={() => setPaused(false)}
         >
           <div ref={trackRef} className="cic__track" onScroll={updateCurrentFromScroll}>
-            {HEALED_IMAGE_PAGES.map((images, pageIndex) => (
-              <div key={images[0]} className="cic__slide">
+            {HEALED_IMAGE_PAGES_WITH_LOOP.map((images, pageIndex) => {
+              const isLoopClone = pageIndex === totalPages
+
+              return (
+              <div key={pageIndex} className="cic__slide" aria-hidden={isLoopClone || undefined}>
                 {images.map((image, imageIndex) => {
-                  const index = pageIndex * images.length + imageIndex
+                  const index = (pageIndex % totalPages) * images.length + imageIndex
 
                   return (
                     <button
@@ -125,6 +139,7 @@ const Cicatrizadas = () => {
                       className="cic__image-button"
                       onClick={() => setLightboxIndex(index)}
                       aria-label={`${t('cicatrizadas.titulo')} ${index + 1}`}
+                      tabIndex={isLoopClone ? -1 : undefined}
                     >
                       <img
                         src={`/Cicatrizadas/${image}.webp`}
@@ -138,7 +153,8 @@ const Cicatrizadas = () => {
                   )
                 })}
               </div>
-            ))}
+              )
+            })}
           </div>
 
           <button className="cic__arrow cic__arrow--prev" onClick={prev} aria-label="Anterior">
